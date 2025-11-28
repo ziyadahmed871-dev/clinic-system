@@ -1,0 +1,691 @@
+{
+    "info": {
+        "name": "Clinic System API",
+        "description": "Complete API documentation for the Clinic Management System",
+        "version": "1.0.0",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Authentication",
+            "item": [
+                {
+                    "name": "Doctor",
+                    "item": [
+                        {
+                            "name": "Register Doctor",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"name\": \"Dr. John Smith\",\n  \"email\": \"john.smith@clinic.com\",\n  \"password\": \"secure_password_123\",\n  \"password_confirmation\": \"secure_password_123\",\n  \"phone\": \"+1-555-0100\",\n  \"specialization\": \"Cardiology\",\n  \"license_number\": \"LIC-2025-001\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/auth/doctor/register",
+                                    "host": ["{{base_url}}"],
+                                    "path": [
+                                        "api",
+                                        "auth",
+                                        "doctor",
+                                        "register"
+                                    ]
+                                }
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Login Doctor",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"email\": \"john.smith@clinic.com\",\n  \"password\": \"secure_password_123\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/auth/doctor/login",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "auth", "doctor", "login"]
+                                }
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Logout Doctor",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{doctor_token}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/auth/doctor/logout",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "auth", "doctor", "logout"]
+                                }
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Get Doctor Profile",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{doctor_token}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/auth/doctor/profile",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "auth", "doctor", "profile"]
+                                }
+                            },
+                            "response": []
+                        }
+                    ]
+                },
+                {
+                    "name": "Patient",
+                    "item": [
+                        {
+                            "name": "Register Patient",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@email.com\",\n  \"password\": \"secure_password_123\",\n  \"password_confirmation\": \"secure_password_123\",\n  \"phone\": \"+1-555-0200\",\n  \"date_of_birth\": \"1990-05-15\",\n  \"gender\": \"male\",\n  \"address\": \"123 Main Street, City, State\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/auth/patient/register",
+                                    "host": ["{{base_url}}"],
+                                    "path": [
+                                        "api",
+                                        "auth",
+                                        "patient",
+                                        "register"
+                                    ]
+                                }
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Login Patient",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"email\": \"john.doe@email.com\",\n  \"password\": \"secure_password_123\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/auth/patient/login",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "auth", "patient", "login"]
+                                }
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Logout Patient",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{patient_token}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/auth/patient/logout",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "auth", "patient", "logout"]
+                                }
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Get Patient Profile",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{patient_token}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/auth/patient/profile",
+                                    "host": ["{{base_url}}"],
+                                    "path": [
+                                        "api",
+                                        "auth",
+                                        "patient",
+                                        "profile"
+                                    ]
+                                }
+                            },
+                            "response": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Appointments",
+            "item": [
+                {
+                    "name": "Doctor: Get All Appointments",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{doctor_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/doctor/appointments?page=1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "doctor", "appointments"],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Doctor: Create Appointment",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{doctor_token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"patient_id\": 1,\n  \"appointment_date\": \"2025-12-05\",\n  \"appointment_time\": \"14:30\",\n  \"reason\": \"Regular Checkup\",\n  \"notes\": \"Patient reported chest discomfort\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/doctor/appointments",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "doctor", "appointments"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Doctor: Update Appointment Status",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{doctor_token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"completed\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/doctor/appointments/1/status",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "api",
+                                "doctor",
+                                "appointments",
+                                "1",
+                                "status"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Doctor: Delete Appointment",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{doctor_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/doctor/appointments/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "doctor", "appointments", "1"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Patient: Get All Appointments",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{patient_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/patient/appointments?page=1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "patient", "appointments"],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Appointment Details",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{doctor_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/appointments/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "appointments", "1"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Prescriptions",
+            "item": [
+                {
+                    "name": "Doctor: Create Prescription",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{doctor_token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"appointment_id\": 1,\n  \"medications\": [\n    {\"name\": \"Aspirin\", \"strength\": \"500mg\"},\n    {\"name\": \"Ibuprofen\", \"strength\": \"400mg\"}\n  ],\n  \"dosage\": \"1 tablet\",\n  \"frequency\": \"Twice daily\",\n  \"duration\": \"10 days\",\n  \"instructions\": \"Take with food, avoid alcohol\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/doctor/prescriptions",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "doctor", "prescriptions"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Doctor: Get All Prescriptions",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{doctor_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/doctor/prescriptions?page=1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "doctor", "prescriptions"],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Doctor: Update Prescription",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{doctor_token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"completed\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/doctor/prescriptions/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "doctor", "prescriptions", "1"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Prescription Details",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{doctor_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/prescriptions/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "prescriptions", "1"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Scans & AI Analysis",
+            "item": [
+                {
+                    "name": "Patient: Upload Scan",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{patient_token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "file",
+                                    "type": "file",
+                                    "src": "/path/to/scan.jpg"
+                                },
+                                {
+                                    "key": "appointment_id",
+                                    "value": "1",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "scan_type",
+                                    "value": "CT",
+                                    "type": "text"
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/patient/scans",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "patient", "scans"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Patient: Get All Scans",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{patient_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/patient/scans?page=1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "patient", "scans"],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Patient: Get Scan Details",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{patient_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/patient/scans/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "patient", "scans", "1"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Messaging",
+            "item": [
+                {
+                    "name": "Send Message",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{doctor_token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"appointment_id\": 1,\n  \"message\": \"I've reviewed your latest test results. Everything looks good!\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/messages/send",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "messages", "send"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Appointment Messages",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{doctor_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/appointments/1/messages?page=1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "appointments", "1", "messages"],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000",
+            "type": "string"
+        },
+        {
+            "key": "doctor_token",
+            "value": "your_doctor_api_token_here",
+            "type": "string"
+        },
+        {
+            "key": "patient_token",
+            "value": "your_patient_api_token_here",
+            "type": "string"
+        }
+    ]
+}

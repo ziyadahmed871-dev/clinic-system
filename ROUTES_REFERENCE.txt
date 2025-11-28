@@ -1,0 +1,142 @@
+# Web Routes - Complete Reference
+
+## ✅ All Frontend Routes Configured
+
+### Public Routes (No Auth Required)
+
+| Route | Method | Page | Name |
+|-------|--------|------|------|
+| `/` | GET | Welcome.vue | home |
+| `/login` | GET | auth/Login.vue | login |
+| `/register` | GET | auth/Register.vue | register |
+| `/forgot-password` | GET | auth/ForgotPassword.vue | password.request |
+| `/reset-password/{token}` | GET | auth/ResetPassword.vue | password.reset |
+
+**Middleware:** `guest` (only accessible when NOT logged in)
+
+### Authentication Routes (Logged In Users)
+
+| Route | Method | Page | Name |
+|-------|--------|------|------|
+| `/verify-email` | GET | auth/VerifyEmail.vue | verification.notice |
+| `/confirm-password` | GET | auth/ConfirmPassword.vue | password.confirm |
+| `/two-factor-challenge` | GET | auth/TwoFactorChallenge.vue | two-factor.login |
+| `/dashboard` | GET | Redirect to role-specific | dashboard |
+
+**Middleware:** `auth:doctor,patient` (only accessible when logged in)
+
+### Doctor Routes (Authenticated Only)
+
+| Route | Method | Page | Name |
+|-------|--------|------|------|
+| `/doctor/dashboard` | GET | doctor/Dashboard.vue | doctor.dashboard |
+| `/doctor/appointments` | GET | doctor/appointments/List.vue | doctor.appointments |
+| `/doctor/appointments/create` | GET | doctor/appointments/Create.vue | doctor.appointments.create |
+| `/doctor/appointments/{id}` | GET | doctor/appointments/Details.vue | doctor.appointments.show |
+| `/doctor/appointments/{id}/edit` | GET | doctor/appointments/Edit.vue | doctor.appointments.edit |
+| `/doctor/prescriptions` | GET | doctor/prescriptions/List.vue | doctor.prescriptions |
+| `/doctor/prescriptions/create` | GET | doctor/prescriptions/Create.vue | doctor.prescriptions.create |
+| `/doctor/prescriptions/{id}` | GET | doctor/prescriptions/Details.vue | doctor.prescriptions.show |
+| `/doctor/prescriptions/{id}/edit` | GET | doctor/prescriptions/Edit.vue | doctor.prescriptions.edit |
+| `/doctor/messages` | GET | doctor/Messages.vue | doctor.messages |
+
+**Middleware:** `auth:doctor,patient`, `verified`
+
+### Patient Routes (Authenticated Only)
+
+| Route | Method | Page | Name |
+|-------|--------|------|------|
+| `/patient/dashboard` | GET | patient/Dashboard.vue | patient.dashboard |
+| `/patient/appointments` | GET | patient/appointments/List.vue | patient.appointments |
+| `/patient/appointments/{id}` | GET | patient/appointments/Details.vue | patient.appointments.show |
+| `/patient/prescriptions` | GET | patient/prescriptions/List.vue | patient.prescriptions |
+| `/patient/prescriptions/{id}` | GET | patient/prescriptions/Details.vue | patient.prescriptions.show |
+| `/patient/scans` | GET | patient/scans/List.vue | patient.scans |
+| `/patient/scans/upload` | GET | patient/scans/Upload.vue | patient.scans.upload |
+| `/patient/scans/{id}` | GET | patient/scans/Details.vue | patient.scans.show |
+| `/patient/messages` | GET | patient/Messages.vue | patient.messages |
+
+**Middleware:** `auth:doctor,patient`, `verified`
+
+### Shared Routes (Authenticated Only)
+
+| Route | Method | Page | Name |
+|-------|--------|------|------|
+| `/profile` | GET | Profile.vue | profile |
+| `/settings` | GET | Settings.vue | settings |
+
+**Middleware:** `auth:doctor,patient`, `verified`
+
+## Navigation References
+
+### From Welcome Page
+- Unauthenticated users see: "Log in" | "Register"
+- Authenticated users see: "Dashboard" (redirects to role-specific)
+
+### From Login Page
+- Link to: `/register` (when registration enabled)
+
+### From Register Page
+- Link to: `/login`
+
+### Sidebar Navigation (AppLayout.vue)
+**Doctor Sidebar:**
+- Dashboard → `/doctor/dashboard`
+- Appointments → `/doctor/appointments`
+- Prescriptions → `/doctor/prescriptions`
+- Messages → `/doctor/messages`
+
+**Patient Sidebar:**
+- Dashboard → `/patient/dashboard`
+- Appointments → `/patient/appointments`
+- Prescriptions → `/patient/prescriptions`
+- Scans → `/patient/scans`
+- Messages → `/patient/messages`
+
+**Both have:**
+- Profile → `/profile` (from user dropdown)
+- Settings → `/settings` (from user dropdown)
+- Logout → POST `/logout` (Fortify provided)
+
+## Form Submissions (API Routes)
+
+These are handled by Fortify and custom API routes in `routes/api.php`:
+
+| Endpoint | Method | Purpose |
+|----------|--------|---------|
+| `/register` | POST | Create new account (Fortify) |
+| `/login` | POST | Authenticate user (Fortify) |
+| `/logout` | POST | End session (Fortify) |
+| `/forgot-password` | POST | Send reset email (Fortify) |
+| `/reset-password` | POST | Reset password (Fortify) |
+| `/user/profile-information` | PUT | Update profile (Fortify) |
+| `/user/password` | PUT | Update password (Fortify) |
+| `/api/doctor/appointments` | GET/POST | Doctor appointment operations |
+| `/api/doctor/prescriptions` | GET/POST | Doctor prescription operations |
+| `/api/patient/scans/upload` | POST | Upload medical scan |
+
+## ✅ Verified Links
+
+All sidebar navigation uses Inertia `Link` component:
+- ✅ Uses `href="/path"` (not route functions)
+- ✅ Automatic active state detection
+- ✅ Proper middleware protection
+- ✅ Role-based visibility
+
+## Troubleshooting
+
+**"Page not found" errors:**
+- Check that the route exists in this table
+- Verify the route middleware is appropriate
+- Check browser console for JavaScript errors
+
+**Links not working:**
+- Verify using Inertia `Link` component (from @inertiajs/vue3)
+- Ensure `href="/path"` format (not route functions)
+- Check that page names match (e.g., `doctor/Dashboard.vue`)
+
+**Authenticated pages redirecting:**
+- Verify you're logged in
+- Check that `auth:doctor,patient` guard is applied
+- Check email verification status if `verified` middleware required
+
